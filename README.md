@@ -55,3 +55,7 @@ venv\Scripts\python eval\check.py $env:TEMP\clips $env:TEMP\answers.json
 - In very fast edits it says where cuts are too quick to list. Ask Claude to watch those parts in 1-2 second pieces.
 - Only download videos you are allowed to. It does not get around logins, paywalls or copy protection.
 - After changing the code, restart Claude: each app keeps the version it started with.
+
+## License
+
+[MIT](LICENSE)
