@@ -1,0 +1,9 @@
+mcp>=1.28,<2
+numpy
+opencv-python-headless
+pillow
+librosa
+faster-whisper
+yt-dlp[default]
+pytest
+pytest-xdist
