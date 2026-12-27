@@ -8,8 +8,8 @@ import pytest
 from PIL import Image
 
 import clips
-from watchkit import viewer
-from watchkit.media import VideoError
+from video_eyes import viewer
+from video_eyes.media import VideoError
 
 
 def size(r):
@@ -98,7 +98,7 @@ def test_cut_label_sits_on_the_first_frame_of_the_new_shot(shots, monkeypatch):
 
 @pytest.mark.parametrize("ext", ["mov", "mkv", "webm", "avi", "gif"])
 def test_same_cuts_and_sound_marks_in_every_format(shots, tmp_path, ext):
-    from watchkit import media, motion, sound
+    from video_eyes import media, motion, sound
     want = media.open_source(str(shots))
     got = media.open_source(str(clips.convert(shots, tmp_path / f"a.{ext}")))
     assert motion.scan(got).cuts == pytest.approx(motion.scan(want).cuts, abs=0.1)
@@ -223,7 +223,7 @@ def cut_short(tmp_path, kind, keep=0.4):
 @pytest.mark.parametrize("kind", ["mkv", "mp4"])
 def test_a_file_that_lost_its_end_says_where_the_picture_stops(tmp_path, kind):
     f = cut_short(tmp_path, kind)
-    from watchkit import media
+    from video_eyes import media
     m = media.open_source(f)
     last = max(t for t, _ in media.frames(m, 30))
     assert 1 < last < 4 and m.duration > 5

@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 import clips
-from watchkit import media
+from video_eyes import media
 
 
 @pytest.mark.parametrize("ext", ["mp4", "mov", "mkv", "webm", "avi", "gif"])

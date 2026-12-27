@@ -16,7 +16,7 @@ from typing import Iterator
 import numpy as np
 
 SR = 22050
-CACHE = Path(tempfile.gettempdir()) / "watchkit"
+CACHE = Path(tempfile.gettempdir()) / "video-eyes"
 
 
 class VideoError(Exception):

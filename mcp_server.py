@@ -1,4 +1,4 @@
-"""WatchKit MCP server: lets Claude watch a video as movement and sound over time."""
+"""Video Eyes MCP server: lets Claude watch a video as movement and sound over time."""
 from __future__ import annotations
 
 import asyncio
@@ -7,11 +7,11 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from mcp.server.fastmcp import FastMCP, Image
 from mcp.server.fastmcp.exceptions import ToolError
 
-from watchkit import sound, viewer
-from watchkit.media import VideoError
+from video_eyes import sound, viewer
+from video_eyes.media import VideoError
 
-mcp = FastMCP("watchkit", instructions=(
-    "WatchKit lets you watch videos. Whenever the user gives a video file or link, or asks about something in one, "
+mcp = FastMCP("video-eyes", instructions=(
+    "Video Eyes lets you watch videos. Whenever the user gives a video file or link, or asks about something in one, "
     "use it instead of pulling single frames or only a transcript. Start with skim, then watch the moments that matter. "
     "Judge movement from watch, never from one frame. Tell the user what you watched closely and what you only skimmed."))
 

@@ -1,4 +1,4 @@
-"""WatchKit from the command line, for agents without the MCP tools, plus the plain-stills version it is scored against.
+"""Video Eyes from the command line, for agents without the MCP tools, plus the plain-stills version it is scored against.
 
 python eval/ask.py OUT_DIR skim|watch|look|listen|stills VIDEO [numbers and region...]
 Prints the text and the paths of the pictures.
@@ -9,7 +9,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from watchkit import media, sheet, viewer  # noqa: E402
+from video_eyes import media, sheet, viewer  # noqa: E402
 
 
 def stills(source: str) -> viewer.Result:

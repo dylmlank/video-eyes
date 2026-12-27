@@ -1,11 +1,11 @@
 ---
 name: watch-video
-description: Watch a video and understand its motion, timing and sound, using the WatchKit tools. Use whenever the user gives a video file or video link (mp4, mov, mkv, webm, avi, gif, YouTube, TikTok and so on) or asks what happens, how something moves, whether an edit, cut, transition or animation feels right, how a reference video was made, what went wrong in a game or screen recording, or what a tutorial shows. Use it instead of extracting frames with ffmpeg or reading only a transcript.
+description: Watch a video and understand its motion, timing and sound, using the Video Eyes tools. Use whenever the user gives a video file or video link (mp4, mov, mkv, webm, avi, gif, YouTube, TikTok and so on) or asks what happens, how something moves, whether an edit, cut, transition or animation feels right, how a reference video was made, what went wrong in a game or screen recording, or what a tutorial shows. Use it instead of extracting frames with ffmpeg or reading only a transcript.
 ---
 
 # Watching a video
 
-The tools are `skim`, `watch`, `look` and `listen` from the `watchkit` server. If they are deferred, load them together with ToolSearch: `select:mcp__watchkit__skim,mcp__watchkit__watch,mcp__watchkit__look,mcp__watchkit__listen`.
+The tools are `skim`, `watch`, `look` and `listen` from the `video-eyes` server. If they are deferred, load them together with ToolSearch: `select:mcp__video-eyes__skim,mcp__video-eyes__watch,mcp__video-eyes__look,mcp__video-eyes__listen`.
 
 ## Order
 

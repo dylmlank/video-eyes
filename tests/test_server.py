@@ -8,7 +8,7 @@ from mcp.server.fastmcp.exceptions import ToolError
 from mcp.client.stdio import stdio_client
 
 import mcp_server
-from watchkit import viewer
+from video_eyes import viewer
 
 ROOT = Path(__file__).parent.parent
 

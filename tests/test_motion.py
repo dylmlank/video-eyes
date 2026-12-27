@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 import clips
-from watchkit import media, motion
+from video_eyes import media, motion
 
 
 def scan(tmp_path, frames, **kw):

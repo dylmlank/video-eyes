@@ -4,7 +4,7 @@ import threading
 
 import pytest
 
-from watchkit import media
+from video_eyes import media
 
 
 @pytest.fixture

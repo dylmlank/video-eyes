@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 import clips
-from watchkit import media, sound
+from video_eyes import media, sound
 
 
 def near(found, wanted, tol=0.1):

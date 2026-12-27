@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from watchkit import viewer  # noqa: E402
+from video_eyes import viewer  # noqa: E402
 
 LABELS = {"speeds up": "speeds up", "slows down": "slows down", "steady": "steady speed", "stops and goes again": "rests"}
 
