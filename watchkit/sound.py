@@ -211,8 +211,9 @@ def speech(m: Media, start: float = 0.0, end: float | None = None) -> list[tuple
 
 
 def load() -> None:
-    """Loads every sound library now. On Windows they hang if first loaded while a server waits for input."""
+    """Loads and warms up every sound library now. On Windows they hang or crash if that first happens in a running server."""
     import faster_whisper  # noqa: F401
+    import librosa
     import onnxruntime  # noqa: F401
     import scipy.fft
     import scipy.interpolate
@@ -222,3 +223,5 @@ def load() -> None:
 
     t = np.arange(8 * SR) % (SR // 2)
     analyse((np.sin(t / 3) * np.exp(-t / 300)).astype(np.float32))
+    env = np.tile(np.r_[1.0, np.zeros(49)], 16).astype(np.float32)
+    librosa.beat.beat_track(onset_envelope=env, sr=SR, hop_length=HOP, units="frames")  # a steady beat never gets this far

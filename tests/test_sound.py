@@ -110,3 +110,12 @@ def test_a_pattern_that_fits_two_ways_is_called_a_guess():
     s = sound.analyse(y)
     assert s.beats and not s.sure
     assert sound.analyse(drums("rock", 120)[0]).sure and sound.analyse(drums("trap", 150)[0]).sure
+
+
+def test_loading_warms_up_the_loose_beat_finder_too(monkeypatch):
+    # Its first use compiles code, which crashes the server on Windows if that happens in a background thread.
+    import librosa
+    calls, real = [], librosa.beat.beat_track
+    monkeypatch.setattr(librosa.beat, "beat_track", lambda **k: calls.append(len(real(**k)[1])) or real(**k))
+    sound.load()
+    assert calls and calls[0] > 2
