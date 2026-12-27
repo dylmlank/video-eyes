@@ -24,9 +24,12 @@ git clone https://github.com/dylmlank/watchkit
 cd watchkit
 uv venv --python 3.12 venv
 uv pip install --python venv\Scripts\python.exe -r requirements.txt
+venv\Scripts\python -c "from watchkit import sound; sound.load()"
 claude mcp add -s user watchkit -- "$pwd\venv\Scripts\python.exe" "$pwd\mcp_server.py"
 New-Item -ItemType Junction -Path "$env:USERPROFILE\.claude\skills\watch-video" -Target "$pwd\skill"
 ```
+
+The third-to-last line does the slow first start (about half a minute) ahead of time, so Claude does not give up waiting for it.
 
 Claude Desktop: add the same command under `mcpServers` in its config file.
 
